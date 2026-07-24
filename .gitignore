@@ -30,3 +30,18 @@ alembic/versions/__pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+
+# Work in Progress (Temporary)
+frontend/
+alembic/
+tests/
+logs/
+
+app/database/
+app/modules/auth/
+app/modules/conversation/
+app/modules/identity/
+app/modules/provider_management/
+app/repositories/
+app/middleware/

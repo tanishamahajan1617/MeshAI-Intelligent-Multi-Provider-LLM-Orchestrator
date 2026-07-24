@@ -1,0 +1,2 @@
+class InternalLLMException(Exception):
+    pass
