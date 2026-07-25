@@ -153,25 +153,9 @@ This agent answers:
 
 ## 📚 Model Registry
 
-MeshAI maintains a Model Registry containing metadata about supported models.
+To support capability-aware routing, MeshAI maintains metadata for supported models, including the provider, model name, capability tier, and supported features. This metadata is used internally by the Provider Selection Agent during routing decisions, allowing new models to be introduced without changing the orchestration logic.
 
-Each entry stores information such as:
 
-- Provider
-- Model name
-- Capability tier
-- Supported features
-
-Example:
-
-| Model | Tier |
-|--------|------|
-| GPT-4.1 | Large |
-| Gemini Flash | Small |
-| DeepSeek R1 | Medium |
-| Llama 3 8B | Small |
-
-The registry allows routing decisions to be based on model capabilities instead of hardcoded model names.
 
 ---
 
