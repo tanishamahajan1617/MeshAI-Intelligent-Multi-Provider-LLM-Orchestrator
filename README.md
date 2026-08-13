@@ -331,7 +331,7 @@ Planned enhancements include:
 # Installation
 
 ```bash
-git clone https://github.com/<username>/MeshAI.git
+git clone https://github.com/tanishamahajan1617/MeshAI.git
 
 cd MeshAI
 
