@@ -33,7 +33,7 @@ Thumbs.db
 
 
 # Work in Progress (Temporary)
-frontend/
+
 alembic/
 tests/
 logs/
