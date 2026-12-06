@@ -56,12 +56,27 @@ if not keys:
 for k in keys:
     key_id = str(k.get("id", ""))
     prov = str(k.get("provider", "?"))
-    cols = st.columns([4, 3, 1])
-    cols[0].markdown(f"{PROVIDER_ICONS.get(prov, '⚪')} **{prov}**  \n{k.get('label') or ''}")
+    active = k.get("is_active", True)
+    cols = st.columns([4, 2, 1, 1])
+    status = "" if active else "  ·  _inactive_"
+    cols[0].markdown(
+        f"{PROVIDER_ICONS.get(prov, '⚪')} **{prov}**{status}  \n{k.get('label') or ''}"
+    )
     cols[1].caption(str(k.get("created_at", ""))[:19].replace("T", " "))
-    if key_id and cols[2].button("🗑️", key=f"del_{key_id}", help="Delete this key"):
-        try:
-            client().delete_api_key(key_id)
-            st.rerun()
-        except APIError as exc:
-            handle_api_error(exc)
+    if key_id:
+        if cols[2].button(
+            "⏸️" if active else "▶️",
+            key=f"tog_{key_id}",
+            help="Deactivate this key" if active else "Activate this key",
+        ):
+            try:
+                client().set_api_key_active(key_id, not active)
+                st.rerun()
+            except APIError as exc:
+                handle_api_error(exc)
+        if cols[3].button("🗑️", key=f"del_{key_id}", help="Delete this key"):
+            try:
+                client().delete_api_key(key_id)
+                st.rerun()
+            except APIError as exc:
+                handle_api_error(exc)

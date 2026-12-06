@@ -4,7 +4,7 @@ Everything the UI needs from the backend goes through this module, so if a
 route or payload differs from what is assumed here, this is the only file to
 change.
 
-Confirmed from the repository source:
+Confirmed from the repository source and the backend's /docs page (API keys):
     GET  /health
     POST /api/v1/chat/        body: {conversation_id?, message, temperature?, max_tokens?}
                               returns: {conversation_id, message_id, role, content,
@@ -32,7 +32,7 @@ ENDPOINTS: dict[str, str] = {
     "login": os.getenv("MESHAI_EP_LOGIN", "/api/v1/auth/login"),
     "register": os.getenv("MESHAI_EP_REGISTER", "/api/v1/auth/register"),
     "me": os.getenv("MESHAI_EP_ME", "/api/v1/users/me"),
-    "api_keys": os.getenv("MESHAI_EP_API_KEYS", "/api/v1/api-keys"),
+    "api_keys": os.getenv("MESHAI_EP_API_KEYS", "/api/v1/providers/api-keys"),
     "conversations": os.getenv("MESHAI_EP_CONVERSATIONS", "/api/v1/conversations"),
 }
 
@@ -207,6 +207,10 @@ class MeshAIClient:
 
     def delete_api_key(self, key_id: str) -> None:
         self._request("DELETE", f"{ENDPOINTS['api_keys']}/{key_id}", assumed=True)
+
+    def set_api_key_active(self, key_id: str, active: bool) -> None:
+        action = "activate" if active else "deactivate"
+        self._request("PATCH", f"{ENDPOINTS['api_keys']}/{key_id}/{action}", assumed=True)
 
     # --------------------------------------------------------- conversations
     def list_conversations(self) -> list[dict]:
